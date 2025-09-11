@@ -1,1 +1,26 @@
 
+---
+
+## 🛠️ Installation Steps
+
+### 1. Launch EC2 Instance
+- Create **Ubuntu 22.04** EC2 instance on AWS  
+- Allow inbound rules for:
+  - `22` (SSH)
+  - `9090` (Prometheus)
+  - `9100` (Node Exporter)
+  - `3000` (Grafana)
+
+### 2. Install Prometheus
+```bash
+# Download & extract Prometheus
+wget https://github.com/prometheus/prometheus/releases/download/v2.53.0/prometheus-2.53.0.linux-amd64.tar.gz
+tar -xvf prometheus-2.53.0.linux-amd64.tar.gz
+sudo mv prometheus-2.53.0.linux-amd64 /usr/local/prometheus
+
+# Add systemd service
+sudo cp prometheus.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable prometheus
+sudo systemctl start prometheus
+
